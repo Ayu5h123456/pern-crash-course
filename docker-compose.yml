@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pern-crash-course-app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    # restart automatically unless stopped
+    restart: unless-stopped
+    # for development, you could mount a volume and run npm run dev
+    # volumes:
+    #   - ./backend:/app/backend
+    #   - ./frontend:/app/frontend
+
+# if you need a database service locally, uncomment and adjust below
+#  db:
+#    image: postgres:15-alpine
+#    environment:
+#      POSTGRES_USER: example
+#      POSTGRES_PASSWORD: example
+#      POSTGRES_DB: pern
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - db-data:/var/lib/postgresql/data
+
+#volumes:
+#  db-data:
+#    driver: local
