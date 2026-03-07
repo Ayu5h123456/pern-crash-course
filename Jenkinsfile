@@ -16,9 +16,9 @@ pipeline {
         stage('Build & Deploy') {
             steps {
                 sh '''
-                docker compose down
+                docker-compose down
                 docker builder prune -f
-                docker compose up -d --build
+                docker-compose up -d --build
                 '''
             }
         }
